@@ -150,6 +150,9 @@
       "backup_heater_outlet_temperature": {
         "name": "Teplota na výstupu záložního ohřívače"
       },
+      "compressor_frequency": {
+        "name": "Frekvence kompresoru"
+      },
       "compressor_speed": {
         "name": "Otáčky kompresoru"
       },

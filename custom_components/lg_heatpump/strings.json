@@ -150,6 +150,9 @@
       "backup_heater_outlet_temperature": {
         "name": "Backup heater outlet temperature"
       },
+      "compressor_frequency": {
+        "name": "Compressor frequency"
+      },
       "compressor_speed": {
         "name": "Compressor speed"
       },

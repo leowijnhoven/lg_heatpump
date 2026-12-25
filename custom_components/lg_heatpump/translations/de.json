@@ -150,6 +150,9 @@
       "backup_heater_outlet_temperature": {
         "name": "Heizstab-Austrittstemperatur"
       },
+      "compressor_frequency": {
+        "name": "Kompressorfrequenz"
+      },
       "compressor_speed": {
         "name": "Kompressordrehzahl"
       },

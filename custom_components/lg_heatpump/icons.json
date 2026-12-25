@@ -60,6 +60,9 @@
       }
     },
     "sensor": {
+      "compressor_frequency": {
+        "default": "mdi:sine-wave"
+      },
       "compressor_speed": {
         "default": "mdi:fan"
       },
