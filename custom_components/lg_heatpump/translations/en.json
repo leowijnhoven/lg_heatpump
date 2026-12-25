@@ -223,6 +223,9 @@
       "suction_temperature": {
         "name": "Compressor suction temperature"
       },
+      "target_temperature": {
+        "name": "Circuit {circuit} target temperature"
+      },
       "water_flow_rate": {
         "name": "Water flow rate"
       },

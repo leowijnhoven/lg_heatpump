@@ -121,6 +121,16 @@ SENSOR_DESCRIPTIONS: tuple[LgHeatPumpSensorDescription, ...] = (
     _energy("dhw_energy_usage"),
     _energy("total_heat_production"),
     LgHeatPumpSensorDescription(
+        key="target_temperature_circuit_1",
+        translation_key="target_temperature",
+        translation_placeholders={"circuit": "1"},
+        component="controls",
+        attribute="target_temperature_circuit_1",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        suggested_display_precision=1,
+    ),
+    LgHeatPumpSensorDescription(
         key="water_flow_rate",
         translation_key="water_flow_rate",
         component="sensors",

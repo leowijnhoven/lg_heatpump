@@ -223,6 +223,9 @@
       "suction_temperature": {
         "name": "Teplota na sání kompresoru"
       },
+      "target_temperature": {
+        "name": "Okruh {circuit} – cílová teplota"
+      },
       "water_flow_rate": {
         "name": "Průtok vody"
       },

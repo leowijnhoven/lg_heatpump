@@ -223,6 +223,9 @@
       "suction_temperature": {
         "name": "Sauggastemperatur"
       },
+      "target_temperature": {
+        "name": "Solltemperatur Heizkreis {circuit}"
+      },
       "water_flow_rate": {
         "name": "Durchflussrate"
       },
