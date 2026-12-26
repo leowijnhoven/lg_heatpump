@@ -147,6 +147,9 @@
       }
     },
     "sensor": {
+      "thermal_power": {
+        "name": "Thermal power (estimated)"
+      },
       "backup_heater_outlet_temperature": {
         "name": "Backup heater outlet temperature"
       },

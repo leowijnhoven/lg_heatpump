@@ -147,6 +147,9 @@
       }
     },
     "sensor": {
+      "thermal_power": {
+        "name": "Thermische Leistung (geschätzt)"
+      },
       "backup_heater_outlet_temperature": {
         "name": "Heizstab-Austrittstemperatur"
       },

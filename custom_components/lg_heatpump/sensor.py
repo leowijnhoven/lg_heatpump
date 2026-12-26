@@ -16,6 +16,7 @@ from homeassistant.const import (
     EntityCategory,
     UnitOfEnergy,
     UnitOfFrequency,
+    UnitOfPower,
     UnitOfPressure,
     UnitOfTemperature,
     UnitOfVolumeFlowRate,
@@ -202,6 +203,16 @@ SENSOR_DESCRIPTIONS: tuple[LgHeatPumpSensorDescription, ...] = (
 # Sensors whose value the library derives from several registers.
 DERIVED_DESCRIPTIONS: tuple[LgHeatPumpSensorDescription, ...] = (
     LgHeatPumpSensorDescription(
+        key="thermal_power",
+        translation_key="thermal_power",
+        component="sensors",
+        attribute="water_temperature_difference",
+        device_class=SensorDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=2,
+    ),
+    LgHeatPumpSensorDescription(
         key="water_outlet_temperature_circuit_1",
         translation_key="water_outlet_temperature_circuit_1",
         component="sensors",
@@ -362,8 +373,28 @@ class LgHeatPumpSensor(LgHeatPumpEntity, SensorEntity):
 
     @property
     @override
+    def available(self) -> bool:
+        return super().available and (
+            self.entity_description.key != "thermal_power"
+            or not self.coordinator.is_unavailable("states")
+        )
+
+    @property
+    @override
     def native_value(self) -> str | int | float | None:
         """Return the current value, mapping enums onto their option slug."""
+        if self.entity_description.key == "thermal_power":
+            pump_running = self.device.states.water_pump
+            if pump_running is None:
+                return None
+            if not pump_running:
+                return 0.0
+            flow = self.device.water_flow_rate
+            inlet = self._subsystem.water_inlet_temperature
+            outlet = self._subsystem.water_outlet_temperature
+            if flow is None or inlet is None or outlet is None:
+                return None
+            return round(flow * (outlet - inlet) * 0.0698, 3)
         value = self._value
         if isinstance(value, IntEnum):
             return value.name.lower()

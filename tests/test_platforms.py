@@ -56,6 +56,7 @@ from . import MOCK_UNIT_ID
         ("sensor.lg_therma_v_water_outlet_temperature", "35.2"),
         ("sensor.lg_therma_v_hot_water_tank_temperature", "48.2"),
         ("sensor.lg_therma_v_water_flow_rate", "17.2"),
+        ("sensor.lg_therma_v_thermal_power_estimated", "4.442"),
         ("sensor.lg_therma_v_energy_state", "normal"),
         ("sensor.lg_therma_v_error_code", "0"),
     ],

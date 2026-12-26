@@ -147,6 +147,9 @@
       }
     },
     "sensor": {
+      "thermal_power": {
+        "name": "Tepelný výkon (odhad)"
+      },
       "backup_heater_outlet_temperature": {
         "name": "Teplota na výstupu záložního ohřívače"
       },
