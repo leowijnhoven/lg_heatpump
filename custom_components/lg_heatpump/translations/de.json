@@ -209,7 +209,7 @@
         "name": "Außentemperatur"
       },
       "room_air_temperature_circuit_1": {
-        "name": "Raumtemperatur Heizkreis 1"
+        "name": "Raumtemperatur"
       },
       "room_air_temperature_circuit_2": {
         "name": "Raumtemperatur Heizkreis 2"
@@ -224,7 +224,7 @@
         "name": "Sauggastemperatur"
       },
       "target_temperature": {
-        "name": "Solltemperatur Heizkreis {circuit}"
+        "name": "Solltemperatur"
       },
       "water_flow_rate": {
         "name": "Durchflussrate"

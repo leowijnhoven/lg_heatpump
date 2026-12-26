@@ -209,7 +209,7 @@
         "name": "Outdoor temperature"
       },
       "room_air_temperature_circuit_1": {
-        "name": "Circuit 1 room air temperature"
+        "name": "Room air temperature"
       },
       "room_air_temperature_circuit_2": {
         "name": "Circuit 2 room air temperature"
@@ -224,7 +224,7 @@
         "name": "Compressor suction temperature"
       },
       "target_temperature": {
-        "name": "Circuit {circuit} target temperature"
+        "name": "Target temperature"
       },
       "water_flow_rate": {
         "name": "Water flow rate"

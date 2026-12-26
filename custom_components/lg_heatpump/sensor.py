@@ -123,7 +123,6 @@ SENSOR_DESCRIPTIONS: tuple[LgHeatPumpSensorDescription, ...] = (
     LgHeatPumpSensorDescription(
         key="target_temperature_circuit_1",
         translation_key="target_temperature",
-        translation_placeholders={"circuit": "1"},
         component="controls",
         attribute="target_temperature_circuit_1",
         device_class=SensorDeviceClass.TEMPERATURE,

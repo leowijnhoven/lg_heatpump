@@ -209,7 +209,7 @@
         "name": "Venkovní teplota"
       },
       "room_air_temperature_circuit_1": {
-        "name": "Okruh 1 – teplota vzduchu v místnosti"
+        "name": "Teplota vzduchu v místnosti"
       },
       "room_air_temperature_circuit_2": {
         "name": "Okruh 2 – teplota vzduchu v místnosti"
@@ -224,7 +224,7 @@
         "name": "Teplota na sání kompresoru"
       },
       "target_temperature": {
-        "name": "Okruh {circuit} – cílová teplota"
+        "name": "Cílová teplota"
       },
       "water_flow_rate": {
         "name": "Průtok vody"
