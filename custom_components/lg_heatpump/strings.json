@@ -147,6 +147,15 @@
       }
     },
     "sensor": {
+      "compressor_starts_today": {
+        "name": "Compressor starts today"
+      },
+      "compressor_runtime_today": {
+        "name": "Compressor runtime today"
+      },
+      "compressor_runtime_total": {
+        "name": "Compressor runtime total"
+      },
       "thermal_power": {
         "name": "Thermal power (estimated)"
       },

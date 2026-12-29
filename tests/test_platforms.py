@@ -1,5 +1,8 @@
 """Tests for the LG Heat Pump entity platforms."""
 
+from datetime import timedelta
+from unittest.mock import AsyncMock, MagicMock, patch
+
 from modbus_connection.mock import MockModbusConnection
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -45,7 +48,103 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
+from homeassistant.util import dt as dt_util
+
+from custom_components.lg_heatpump.sensor import LgHeatPumpCompressorCounter
+
 from . import MOCK_UNIT_ID
+
+
+@pytest.mark.parametrize(
+    ("key", "days_ago", "expected"),
+    [
+        ("compressor_starts_today", 0, 12),
+        ("compressor_starts_today", 1, 0),
+        ("compressor_runtime_today", 0, 12),
+        ("compressor_runtime_today", 1, 0),
+        ("compressor_runtime_total", 1, 12),
+    ],
+)
+async def test_compressor_counter_restore(
+    hass: HomeAssistant, key: str, days_ago: int, expected: float
+) -> None:
+    coordinator = MagicMock()
+    coordinator.last_update_success = True
+    coordinator.data.updated = {"states"}
+    coordinator.device.states.compressor = True
+    counter = LgHeatPumpCompressorCounter(coordinator, key)
+    counter.hass = hass
+    state = MagicMock()
+    state.state = "12"
+    state.attributes = {
+        "counter_date": (dt_util.now().date() - timedelta(days=days_ago)).isoformat()
+    }
+    with (
+        patch(
+            "custom_components.lg_heatpump.sensor.CoordinatorEntity.async_added_to_hass",
+            new_callable=AsyncMock,
+        ),
+        patch.object(counter, "async_get_last_state", AsyncMock(return_value=state)),
+        patch(
+            "custom_components.lg_heatpump.sensor.async_track_time_change",
+            return_value=lambda: None,
+        ),
+    ):
+        await counter.async_added_to_hass()
+    assert counter.native_value == expected
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        ("compressor_starts_today", 1),
+        ("compressor_runtime_today", 1.0),
+        ("compressor_runtime_total", 1.0),
+    ],
+)
+def test_compressor_counters(key: str, expected: float) -> None:
+    coordinator = MagicMock()
+    coordinator.last_update_success = True
+    coordinator.data.updated = {"states"}
+    counter = LgHeatPumpCompressorCounter(coordinator, key)
+    now = dt_util.as_utc(dt_util.start_of_local_day()) + timedelta(hours=3)
+    with patch("custom_components.lg_heatpump.sensor.dt_util.utcnow") as clock:
+        clock.return_value = now
+        coordinator.device.states.compressor = False
+        counter._sample()
+        clock.return_value += timedelta(minutes=10)
+        coordinator.device.states.compressor = True
+        counter._sample()
+        clock.return_value += timedelta(hours=1)
+        coordinator.device.states.compressor = False
+        counter._sample()
+        assert counter.native_value == expected
+        coordinator.data.updated = set()
+        clock.return_value += timedelta(hours=2)
+        counter._sample()
+        coordinator.data.updated = {"states"}
+        coordinator.device.states.compressor = True
+        counter._sample()
+        assert counter.native_value == expected
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [("compressor_runtime_today", 0.25), ("compressor_runtime_total", 0.5)],
+)
+def test_compressor_runtime_midnight(key: str, expected: float) -> None:
+    coordinator = MagicMock()
+    coordinator.last_update_success = True
+    coordinator.data.updated = {"states"}
+    coordinator.device.states.compressor = True
+    counter = LgHeatPumpCompressorCounter(coordinator, key)
+    midnight = dt_util.as_utc(dt_util.start_of_local_day())
+    with patch("custom_components.lg_heatpump.sensor.dt_util.utcnow") as clock:
+        clock.return_value = midnight - timedelta(minutes=15)
+        counter._sample()
+        clock.return_value = midnight + timedelta(minutes=15)
+        counter._sample()
+    assert counter.native_value == expected
 
 
 @pytest.mark.parametrize(

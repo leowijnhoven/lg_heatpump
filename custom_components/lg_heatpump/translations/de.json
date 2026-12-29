@@ -147,6 +147,15 @@
       }
     },
     "sensor": {
+      "compressor_starts_today": {
+        "name": "Verdichterstarts heute"
+      },
+      "compressor_runtime_today": {
+        "name": "Verdichterlaufzeit heute"
+      },
+      "compressor_runtime_total": {
+        "name": "Verdichterlaufzeit gesamt"
+      },
       "thermal_power": {
         "name": "Thermische Leistung (geschätzt)"
       },

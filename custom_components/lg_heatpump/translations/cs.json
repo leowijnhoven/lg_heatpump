@@ -147,6 +147,15 @@
       }
     },
     "sensor": {
+      "compressor_starts_today": {
+        "name": "Dnešní starty kompresoru"
+      },
+      "compressor_runtime_today": {
+        "name": "Dnešní doba chodu kompresoru"
+      },
+      "compressor_runtime_total": {
+        "name": "Celková doba chodu kompresoru"
+      },
       "thermal_power": {
         "name": "Tepelný výkon (odhad)"
       },

@@ -19,11 +19,15 @@ from homeassistant.const import (
     UnitOfPower,
     UnitOfPressure,
     UnitOfTemperature,
+    UnitOfTime,
     UnitOfVolumeFlowRate,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from .coordinator import LgHeatPumpConfigEntry, LgHeatPumpCoordinator
 from .entity import LgHeatPumpEntity, LgHeatPumpEntityDescription, build_entities
@@ -272,7 +276,102 @@ async def async_setup_entry(
             runtime_data.settings, runtime_data.optional_registers
         ),
     ]
+    entities += [
+        LgHeatPumpCompressorCounter(runtime_data.readings, key)
+        for key in (
+            "compressor_starts_today",
+            "compressor_runtime_today",
+            "compressor_runtime_total",
+        )
+    ]
     async_add_entities(entities)
+
+
+class LgHeatPumpCompressorCounter(
+    CoordinatorEntity[LgHeatPumpCoordinator], RestoreEntity, SensorEntity
+):
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+
+    def __init__(self, coordinator: LgHeatPumpCoordinator, key: str) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{key}"
+        self._attr_translation_key = key
+        self._attr_device_info = coordinator.device_info
+        self._daily = key != "compressor_runtime_total"
+        self._starts = key == "compressor_starts_today"
+        self._value = 0.0
+        self._day = dt_util.now().date()
+        self._last_time: datetime | None = None
+        self._running: bool | None = None
+        self._attr_state_class = SensorStateClass.TOTAL_INCREASING
+        if not self._starts:
+            self._attr_device_class = SensorDeviceClass.DURATION
+            self._attr_native_unit_of_measurement = UnitOfTime.HOURS
+            self._attr_suggested_display_precision = 2
+
+    @property
+    def available(self) -> bool:
+        return True
+
+    @property
+    def native_value(self) -> int | float:
+        return int(self._value) if self._starts else self._value
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {"counter_date": self._day.isoformat()}
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        if (state := await self.async_get_last_state()) is not None:
+            if (
+                not self._daily
+                or state.attributes.get("counter_date") == self._day.isoformat()
+            ):
+                try:
+                    self._value = max(0.0, float(state.state))
+                except ValueError:
+                    pass
+        if self._daily:
+            self.async_on_remove(
+                async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=0)
+            )
+        self._sample()
+
+    @callback
+    def _midnight(self, now: datetime) -> None:
+        self._day = dt_util.as_local(now).date()
+        self._value = 0.0
+        self.async_write_ha_state()
+
+    def _sample(self) -> None:
+        now = dt_util.utcnow()
+        local_now = dt_util.as_local(now)
+        if self._daily and self._day != local_now.date():
+            self._value = 0.0
+            self._day = local_now.date()
+        fresh = (
+            self.coordinator.last_update_success
+            and self.coordinator.data is not None
+            and "states" in self.coordinator.data.updated
+        )
+        running = self.coordinator.device.states.compressor if fresh else None
+        if self._starts:
+            if self._running is False and running is True:
+                self._value += 1
+        elif self._running is True and running is not None and self._last_time is not None:
+            start = self._last_time
+            if self._daily:
+                start = max(start, dt_util.as_utc(dt_util.start_of_local_day(local_now)))
+            self._value += max(0.0, (now - start).total_seconds()) / 3600
+        self._running = running
+        self._last_time = now
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        self._sample()
+        self.async_write_ha_state()
 
 
 class LgHeatPumpOptionalRegistersSensor(
