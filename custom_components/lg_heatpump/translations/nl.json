@@ -1,0 +1,377 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Apparaat is al geconfigureerd",
+      "reconfigure_successful": "Herconfiguratie is gelukt"
+    },
+    "error": {
+      "cannot_connect": "Verbinding mislukt: {error}"
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "debug": "Debugmodus",
+          "host": "Host",
+          "model": "Model",
+          "port": "Poort",
+          "unit_id": "Modbus unit-ID"
+        },
+        "data_description": {
+          "debug": "Toon ruwe sensorwaarden, inclusief onaannemelijke sentinelwaarden die normaal verborgen zijn.",
+          "host": "De hostnaam of het IP-adres van de Modbus TCP-gateway waarmee de warmtepomp is verbonden.",
+          "model": "De installatie waarvan deze warmtepomp deel uitmaakt. De juiste keuze voorkomt dat Home Assistant om registers vraagt die jouw systeem niet heeft.",
+          "port": "De Modbus TCP-poort om mee te verbinden.",
+          "unit_id": "Het Modbus unit-ID van de warmtepomp, ook wel slave- of stationadres genoemd."
+        },
+        "description": "Verbind met de warmtepomp via Modbus TCP."
+      },
+      "user": {
+        "data": {
+          "debug": "Debugmodus",
+          "host": "Host",
+          "model": "Model",
+          "port": "Poort",
+          "unit_id": "Modbus unit-ID"
+        },
+        "data_description": {
+          "debug": "Toon ruwe sensorwaarden, inclusief onaannemelijke sentinelwaarden die normaal verborgen zijn.",
+          "host": "De hostnaam of het IP-adres van de Modbus TCP-gateway waarmee de warmtepomp is verbonden.",
+          "model": "De installatie waarvan deze warmtepomp deel uitmaakt. De juiste keuze voorkomt dat Home Assistant om registers vraagt die jouw systeem niet heeft.",
+          "port": "De Modbus TCP-poort om mee te verbinden.",
+          "unit_id": "Het Modbus unit-ID van de warmtepomp, ook wel slave- of stationadres genoemd."
+        },
+        "description": "Verbind met de warmtepomp via Modbus TCP."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "backup_heater_step_1": {
+        "name": "Back-upverwarming stap 1"
+      },
+      "backup_heater_step_2": {
+        "name": "Back-upverwarming stap 2"
+      },
+      "compressor": {
+        "name": "Compressor"
+      },
+      "cooling": {
+        "name": "Koelen"
+      },
+      "defrosting": {
+        "name": "Ontdooien"
+      },
+      "dhw_boost_heater": {
+        "name": "Warmwater-boostverwarming"
+      },
+      "dhw_disinfection": {
+        "name": "Warmwaterdesinfectie"
+      },
+      "dhw_heating": {
+        "name": "Warmwaterverwarming"
+      },
+      "emergency_operation_dhw": {
+        "name": "Noodbedrijf beschikbaar voor warm water"
+      },
+      "emergency_operation_space": {
+        "name": "Noodbedrijf beschikbaar voor ruimteverwarming"
+      },
+      "error": {
+        "name": "Fout"
+      },
+      "external_water_pump": {
+        "name": "Externe waterpomp"
+      },
+      "mixing_pump": {
+        "name": "Mengpomp"
+      },
+      "readings_update_problem": {
+        "name": "Probleem met metingen bijwerken"
+      },
+      "settings_update_problem": {
+        "name": "Probleem met instellingen bijwerken"
+      },
+      "silent_mode": {
+        "name": "Stille modus actief"
+      },
+      "solar_pump": {
+        "name": "Zonnepomp"
+      },
+      "water_flow": {
+        "name": "Waterstroom"
+      },
+      "water_pump": {
+        "name": "Waterpomp"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Gegevens nu verversen"
+      },
+      "recheck_optional_registers": {
+        "name": "Optionele registers opnieuw controleren"
+      }
+    },
+    "climate": {
+      "circuit": {
+        "name": "Kring {circuit}"
+      }
+    },
+    "number": {
+      "shift_in_auto_mode": {
+        "name": "Kring {circuit} setpointverschuiving"
+      },
+      "compressor_modulation_limit": {
+        "name": "Maximale compressormodulatie"
+      },
+      "power_limit": {
+        "name": "Vermogenslimiet"
+      }
+    },
+    "select": {
+      "operation_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Auto",
+          "cool": "Koelen",
+          "heat": "Verwarmen"
+        }
+      },
+      "control_method": {
+        "name": "Regelmethode",
+        "state": {
+          "room_air": "Kamerluchttemperatuur",
+          "water_inlet": "Aanvoertemperatuur water",
+          "water_outlet": "Retourtemperatuur water"
+        }
+      }
+    },
+    "sensor": {
+      "compressor_starts_today": {
+        "name": "Compressorstarts vandaag"
+      },
+      "compressor_runtime_today": {
+        "name": "Compressor draaitijd vandaag"
+      },
+      "compressor_runtime_total": {
+        "name": "Compressor draaitijd totaal"
+      },
+      "thermal_power": {
+        "name": "Thermisch vermogen (geschat)"
+      },
+      "backup_heater_outlet_temperature": {
+        "name": "Uitlooptemperatuur back-upverwarming"
+      },
+      "compressor_frequency": {
+        "name": "Compressorfrequentie"
+      },
+      "compressor_speed": {
+        "name": "Compressortoerental"
+      },
+      "dhw_tank_temperature": {
+        "name": "Warmwatervattemperatuur"
+      },
+      "discharge_temperature": {
+        "name": "Compressor persgastemperatuur"
+      },
+      "energy_state": {
+        "name": "Energiestatus",
+        "state": {
+          "energy_saving": "Energiebesparend",
+          "forced_off": "Gedwongen uit",
+          "normal": "Normaal",
+          "not_used": "Niet gebruikt",
+          "on_command": "Op commando",
+          "on_command_step_2": "Op commando stap 2",
+          "on_recommendation": "Op aanbeveling",
+          "on_recommendation_step_1": "Op aanbeveling stap 1",
+          "super_energy_saving": "Super energiebesparend"
+        }
+      },
+      "error_code": {
+        "name": "Foutcode"
+      },
+      "evaporator_inlet_temperature": {
+        "name": "Verdamper inlaattemperatuur"
+      },
+      "evaporator_outlet_temperature": {
+        "name": "Verdamper uitlaattemperatuur"
+      },
+      "readings_last_poll": {
+        "name": "Laatste meetpoll"
+      },
+      "refrigerant_high_pressure": {
+        "name": "Hoge druk"
+      },
+      "liquid_pipe_temperature": {
+        "name": "Vloeistofleidingtemperatuur"
+      },
+      "refrigerant_low_pressure": {
+        "name": "Lage druk"
+      },
+      "odu_operation_cycle": {
+        "name": "Bedrijfscyclus buitenunit",
+        "state": {
+          "cooling": "Koelen",
+          "heating": "Verwarmen",
+          "standby": "Stand-by"
+        }
+      },
+      "outdoor_temperature": {
+        "name": "Buitentemperatuur"
+      },
+      "room_air_temperature_circuit_1": {
+        "name": "Kamertemperatuur"
+      },
+      "room_air_temperature_circuit_2": {
+        "name": "Kring 2 kamertemperatuur"
+      },
+      "settings_last_poll": {
+        "name": "Laatste instellingenpoll"
+      },
+      "solar_collector_temperature": {
+        "name": "Zonnecollectortemperatuur"
+      },
+      "suction_temperature": {
+        "name": "Compressor zuiggastemperatuur"
+      },
+      "target_temperature": {
+        "name": "Doeltemperatuur"
+      },
+      "water_flow_rate": {
+        "name": "Waterdebiet"
+      },
+      "water_flow_rate_raw": {
+        "name": "Waterdebiet (ruw)"
+      },
+      "total_energy_usage": {
+        "name": "Elektrische energie totaal"
+      },
+      "heating_energy_usage": {
+        "name": "Elektrische energie verwarming"
+      },
+      "cooling_energy_usage": {
+        "name": "Elektrische energie koeling"
+      },
+      "dhw_energy_usage": {
+        "name": "Elektrische energie warm water"
+      },
+      "total_heat_production": {
+        "name": "Geproduceerde warmte totaal"
+      },
+      "water_pressure": {
+        "name": "Waterdruk"
+      },
+      "water_inlet_temperature": {
+        "name": "Aanvoertemperatuur water"
+      },
+      "water_outlet_temperature": {
+        "name": "Retourtemperatuur water"
+      },
+      "water_outlet_temperature_circuit_1": {
+        "name": "Kring 1 retourtemperatuur water"
+      },
+      "water_outlet_temperature_circuit_2": {
+        "name": "Kring 2 retourtemperatuur water"
+      },
+      "water_temperature_difference": {
+        "name": "Temperatuurverschil water"
+      },
+      "water_temperature_drop_circuit_2": {
+        "name": "Kring 2 temperatuurdaling"
+      },
+      "optional_registers": {
+        "name": "Optionele registers",
+        "state_attributes": {
+          "compressor_modulation_limit": {
+            "name": "Maximale compressormodulatie"
+          },
+          "power_limit": {
+            "name": "Vermogenslimiet"
+          },
+          "power_limit_enable": {
+            "name": "Vermogenslimiet inschakelen"
+          },
+          "source": {
+            "name": "Bron"
+          },
+          "pending": {
+            "name": "In afwachting"
+          },
+          "addresses": {
+            "name": "Adressen"
+          }
+        }
+      }
+    },
+    "switch": {
+      "dhw_disinfection": {
+        "name": "Warmwaterdesinfectie"
+      },
+      "emergency_stop": {
+        "name": "Noodstop"
+      },
+      "heating_circuit": {
+        "name": "Verwarmingskring"
+      },
+      "silent_mode": {
+        "name": "Stille modus"
+      },
+      "trigger_emergency_operation": {
+        "name": "Noodbedrijf starten"
+      },
+      "power_limit_enable": {
+        "name": "Vermogenslimiet inschakelen"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "Warm water",
+        "state": {
+          "on": "Aan"
+        },
+        "state_attributes": {
+          "operation_mode": {
+            "state": {
+              "on": "Aan"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "modbus_error": {
+      "message": "Fout bij communicatie met de warmtepomp: {error}"
+    },
+    "room_air_setpoint_not_supported": {
+      "message": "De kamertemperatuur instellen wordt nog niet ondersteund, omdat dit nog niet is geverifieerd op een echte warmtepomp."
+    },
+    "no_component_answered": {
+      "message": "De warmtepomp heeft op geen van de gelezen registers geantwoord."
+    },
+    "invalid_value": {
+      "message": "De waarde kan niet worden ingesteld: {error}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "oil_return_pulse": "Oliterugvoerpuls (ORP) detectie",
+          "oil_return_pulse_lead_seconds": "Waarschuwing voorafgaand aan een ORP (seconden)"
+        },
+        "data_description": {
+          "oil_return_pulse": "Detecteert de oliterugvoerpuls (ORP, ook wel spoelpuls genoemd) van de compressor en biedt de apparaat-triggers \"Voor een ORP\" en \"Na een ORP\". De trigger (60,5 minuten onafgebroken draaien op of onder 25 Hz) is op één unit gemeten en staat daarom standaard uit.",
+          "oil_return_pulse_lead_seconds": "De compressor schaalt op in ongeveer 50 seconden, wat te kort is om op te reageren. De standaard van 180 s laat eerst tijd om naar de machine te schrijven."
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "orp_imminent": "Voor een oliterugvoerpuls (ORP)",
+      "orp_finished": "Na een oliterugvoerpuls (ORP)"
+    }
+  }
+}
