@@ -38,8 +38,7 @@ from .lg_heatpump_modbus.subsystems.controls import (
 PARALLEL_UPDATES = 1
 
 _TO_HVAC = {
-    # Cool mode is disabled until it has been verified on a real device (#24).
-    # OperationMode.COOL: HVACMode.COOL,
+    OperationMode.COOL: HVACMode.COOL,
     OperationMode.AUTO: HVACMode.AUTO,
     OperationMode.HEAT: HVACMode.HEAT,
 }
@@ -90,11 +89,10 @@ class LgHeatPumpClimate(LgHeatPumpSpanningEntity, ClimateEntity):
     # native ones, and a class providing both logs no deprecation warning.
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    # HVACMode.COOL is disabled until it has been verified on a real device (#24).
     _attr_hvac_modes = [
         HVACMode.OFF,
         HVACMode.HEAT,
-        # HVACMode.COOL,
+        HVACMode.COOL,
         HVACMode.AUTO,
     ]
     _attr_supported_features = (

@@ -37,8 +37,7 @@ SELECT_DESCRIPTIONS: tuple[LgHeatPumpSelectDescription, ...] = (
         translation_key="operation_mode",
         component="controls",
         attribute="operation_mode",
-        # COOL is disabled until it has been tested on real hardware. See issue #24
-        options=[option for option in _options(OperationMode) if option != "cool"],
+        options=_options(OperationMode),
         options_enum=OperationMode,
         entity_category=EntityCategory.CONFIG,
     ),

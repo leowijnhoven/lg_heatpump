@@ -41,7 +41,6 @@ from homeassistant.const import (
     SERVICE_TURN_ON,
     STATE_OFF,
     STATE_ON,
-    STATE_UNKNOWN,
     EntityCategory,
 )
 from homeassistant.core import HomeAssistant
@@ -433,7 +432,6 @@ async def test_climate_off_clears_the_heating_circuit_coil(
     assert state.attributes[ATTR_HVAC_ACTION] == HVACAction.OFF
 
 
-@pytest.mark.skip(reason="Cool mode is disabled until verified on a real device (#24)")
 async def test_climate_cool_writes_mode_and_heating_circuit(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
@@ -623,37 +621,40 @@ async def test_select_operation_mode_reads_and_writes_the_mode_alone(
     assert hass.states.get(entity_id).state == "auto"
 
 
-async def test_select_operation_mode_offers_no_cooling(
+async def test_select_operation_mode_offers_cooling(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
     mock_connection: MockModbusConnection,
 ) -> None:
-    """Cooling stays unavailable until it has been tested on hardware."""
+    """Cooling is offered and selecting it writes the operation mode."""
     entity_id = "select.lg_therma_v_operation_mode"
-    assert hass.states.get(entity_id).attributes["options"] == ["auto", "heat"]
+    assert hass.states.get(entity_id).attributes["options"] == [
+        "cool",
+        "auto",
+        "heat",
+    ]
 
-    with pytest.raises(ServiceValidationError):
-        await hass.services.async_call(
-            SELECT_DOMAIN,
-            SERVICE_SELECT_OPTION,
-            {ATTR_ENTITY_ID: entity_id, ATTR_OPTION: "cool"},
-            blocking=True,
-        )
+    await hass.services.async_call(
+        SELECT_DOMAIN,
+        SERVICE_SELECT_OPTION,
+        {ATTR_ENTITY_ID: entity_id, ATTR_OPTION: "cool"},
+        blocking=True,
+    )
 
-    assert mock_connection.for_unit(MOCK_UNIT_ID).holding[0] == 4
+    assert mock_connection.for_unit(MOCK_UNIT_ID).holding[0] == 0
 
 
-async def test_select_operation_mode_is_unknown_when_the_unit_reports_cooling(
+async def test_select_operation_mode_reports_cooling(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
     mock_connection: MockModbusConnection,
 ) -> None:
-    """A mode the select does not offer shows as unknown instead of failing."""
+    """A unit in cooling mode shows cool on the select."""
     mock_connection.for_unit(MOCK_UNIT_ID).holding[0] = 0
     await init_integration.runtime_data.settings.async_refresh()
     await hass.async_block_till_done(wait_background_tasks=True)
 
-    assert hass.states.get("select.lg_therma_v_operation_mode").state == STATE_UNKNOWN
+    assert hass.states.get("select.lg_therma_v_operation_mode").state == "cool"
 
 
 async def test_refresh_button_polls_both_coordinators(
