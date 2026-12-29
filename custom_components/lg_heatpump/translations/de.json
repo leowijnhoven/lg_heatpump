@@ -156,6 +156,12 @@
       "compressor_runtime_total": {
         "name": "Verdichterlaufzeit gesamt"
       },
+      "defrosts_today": {
+        "name": "Abtauungen heute"
+      },
+      "defrosts_total": {
+        "name": "Abtauungen gesamt"
+      },
       "thermal_power": {
         "name": "Thermische Leistung (geschätzt)"
       },

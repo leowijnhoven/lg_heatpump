@@ -156,6 +156,12 @@
       "compressor_runtime_total": {
         "name": "Celková doba chodu kompresoru"
       },
+      "defrosts_today": {
+        "name": "Dnešní odmrazování"
+      },
+      "defrosts_total": {
+        "name": "Celkem odmrazování"
+      },
       "thermal_power": {
         "name": "Tepelný výkon (odhad)"
       },

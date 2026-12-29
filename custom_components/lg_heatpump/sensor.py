@@ -277,17 +277,19 @@ async def async_setup_entry(
         ),
     ]
     entities += [
-        LgHeatPumpCompressorCounter(runtime_data.readings, key)
+        LgHeatPumpStateCounter(runtime_data.readings, key)
         for key in (
             "compressor_starts_today",
             "compressor_runtime_today",
             "compressor_runtime_total",
+            "defrosts_today",
+            "defrosts_total",
         )
     ]
     async_add_entities(entities)
 
 
-class LgHeatPumpCompressorCounter(
+class LgHeatPumpStateCounter(
     CoordinatorEntity[LgHeatPumpCoordinator], RestoreEntity, SensorEntity
 ):
     _attr_has_entity_name = True
@@ -298,14 +300,15 @@ class LgHeatPumpCompressorCounter(
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{key}"
         self._attr_translation_key = key
         self._attr_device_info = coordinator.device_info
-        self._daily = key != "compressor_runtime_total"
-        self._starts = key == "compressor_starts_today"
+        self._signal = "defrosting" if key.startswith("defrosts") else "compressor"
+        self._daily = key.endswith("_today")
+        self._edges = not key.startswith("compressor_runtime")
         self._value = 0.0
         self._day = dt_util.now().date()
         self._last_time: datetime | None = None
         self._running: bool | None = None
         self._attr_state_class = SensorStateClass.TOTAL_INCREASING
-        if not self._starts:
+        if not self._edges:
             self._attr_device_class = SensorDeviceClass.DURATION
             self._attr_native_unit_of_measurement = UnitOfTime.HOURS
             self._attr_suggested_display_precision = 2
@@ -316,7 +319,7 @@ class LgHeatPumpCompressorCounter(
 
     @property
     def native_value(self) -> int | float:
-        return int(self._value) if self._starts else self._value
+        return int(self._value) if self._edges else self._value
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
@@ -356,8 +359,8 @@ class LgHeatPumpCompressorCounter(
             and self.coordinator.data is not None
             and "states" in self.coordinator.data.updated
         )
-        running = self.coordinator.device.states.compressor if fresh else None
-        if self._starts:
+        running = getattr(self.coordinator.device.states, self._signal) if fresh else None
+        if self._edges:
             if self._running is False and running is True:
                 self._value += 1
         elif self._running is True and running is not None and self._last_time is not None:

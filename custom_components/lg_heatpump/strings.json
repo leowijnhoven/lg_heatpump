@@ -156,6 +156,12 @@
       "compressor_runtime_total": {
         "name": "Compressor runtime total"
       },
+      "defrosts_today": {
+        "name": "Defrosts today"
+      },
+      "defrosts_total": {
+        "name": "Defrosts total"
+      },
       "thermal_power": {
         "name": "Thermal power (estimated)"
       },

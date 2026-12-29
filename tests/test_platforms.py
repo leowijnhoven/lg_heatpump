@@ -49,7 +49,7 @@ from homeassistant.helpers import entity_registry as er
 
 from homeassistant.util import dt as dt_util
 
-from custom_components.lg_heatpump.sensor import LgHeatPumpCompressorCounter
+from custom_components.lg_heatpump.sensor import LgHeatPumpStateCounter
 
 from . import MOCK_UNIT_ID
 
@@ -62,6 +62,9 @@ from . import MOCK_UNIT_ID
         ("compressor_runtime_today", 0, 12),
         ("compressor_runtime_today", 1, 0),
         ("compressor_runtime_total", 1, 12),
+        ("defrosts_today", 0, 12),
+        ("defrosts_today", 1, 0),
+        ("defrosts_total", 1, 12),
     ],
 )
 async def test_compressor_counter_restore(
@@ -71,7 +74,7 @@ async def test_compressor_counter_restore(
     coordinator.last_update_success = True
     coordinator.data.updated = {"states"}
     coordinator.device.states.compressor = True
-    counter = LgHeatPumpCompressorCounter(coordinator, key)
+    counter = LgHeatPumpStateCounter(coordinator, key)
     counter.hass = hass
     state = MagicMock()
     state.state = "12"
@@ -99,30 +102,37 @@ async def test_compressor_counter_restore(
         ("compressor_starts_today", 1),
         ("compressor_runtime_today", 1.0),
         ("compressor_runtime_total", 1.0),
+        ("defrosts_today", 1),
+        ("defrosts_total", 1),
     ],
 )
-def test_compressor_counters(key: str, expected: float) -> None:
+def test_state_counters(key: str, expected: float) -> None:
     coordinator = MagicMock()
     coordinator.last_update_success = True
     coordinator.data.updated = {"states"}
-    counter = LgHeatPumpCompressorCounter(coordinator, key)
+    counter = LgHeatPumpStateCounter(coordinator, key)
+
+    def set_state(value: bool) -> None:
+        coordinator.device.states.compressor = value
+        coordinator.device.states.defrosting = value
+
     now = dt_util.as_utc(dt_util.start_of_local_day()) + timedelta(hours=3)
     with patch("custom_components.lg_heatpump.sensor.dt_util.utcnow") as clock:
         clock.return_value = now
-        coordinator.device.states.compressor = False
+        set_state(False)
         counter._sample()
         clock.return_value += timedelta(minutes=10)
-        coordinator.device.states.compressor = True
+        set_state(True)
         counter._sample()
         clock.return_value += timedelta(hours=1)
-        coordinator.device.states.compressor = False
+        set_state(False)
         counter._sample()
         assert counter.native_value == expected
         coordinator.data.updated = set()
         clock.return_value += timedelta(hours=2)
         counter._sample()
         coordinator.data.updated = {"states"}
-        coordinator.device.states.compressor = True
+        set_state(True)
         counter._sample()
         assert counter.native_value == expected
 
@@ -136,7 +146,7 @@ def test_compressor_runtime_midnight(key: str, expected: float) -> None:
     coordinator.last_update_success = True
     coordinator.data.updated = {"states"}
     coordinator.device.states.compressor = True
-    counter = LgHeatPumpCompressorCounter(coordinator, key)
+    counter = LgHeatPumpStateCounter(coordinator, key)
     midnight = dt_util.as_utc(dt_util.start_of_local_day())
     with patch("custom_components.lg_heatpump.sensor.dt_util.utcnow") as clock:
         clock.return_value = midnight - timedelta(minutes=15)
