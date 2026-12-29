@@ -44,6 +44,8 @@ PLATFORMS: list[Platform] = [
     Platform.SELECT,
     Platform.SENSOR,
     Platform.SWITCH,
+    # No hot water on this installation: the water_heater platform stays off.
+    # Platform.WATER_HEATER,
 ]
 
 
